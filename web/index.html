@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pixel board</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Pixel board</h1>
+    <label>Your name <input id="name" value="guest" /></label>
+    <canvas id="board"></canvas>
+    <div id="colors"></div>
+    <p id="status">Pick a color, then click the board.</p>
+    <p>Position: <span id="position">-</span><span id="owner"></span></p>
+    <p><span id="painted">0</span> pixels painted</p>
+    <h2>Top painters</h2>
+    <ol id="top"></ol>
+    <h2>Recent pixels</h2>
+    <ul id="recent"></ul>
+    <script src="app.js"></script>
+  </body>
+</html>

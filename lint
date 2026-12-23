@@ -1,0 +1,15 @@
+#!/bin/sh
+# Style and types. The factory runs this file before every merge.
+if ! command -v ruff >/dev/null || ! command -v mypy >/dev/null; then
+    for tools in ../*/.tools/bin; do  # a factory in the folder next to this one has both
+        [ -x "$tools/ruff" ] && [ -x "$tools/mypy" ] && PATH="$(cd "$tools" && pwd):$PATH" && break
+    done
+fi
+for tool in ruff mypy; do
+    command -v $tool >/dev/null && continue
+    echo "./lint needs $tool, and it isn't here, so nothing was checked." >&2
+    echo "Your factory has it. In the factory's folder, run: python3 factory.py doctor" >&2
+    echo "If the factory isn't next to this folder, run: PATH=/path/to/my-factory/.tools/bin:\$PATH ./lint" >&2
+    exit 1
+done
+ruff check . && mypy --strict .
